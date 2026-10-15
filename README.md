@@ -74,29 +74,6 @@ python -c "import os, runpy, sys; sys.path.insert(0, os.getcwd()); os.chdir('exp
 
 These print query accuracy and token means, intent metrics, and trend quality scores, respectively. `statistics_score.py` currently reads only `mult_dim_trend_scores.json`. Inference scripts use API keys and resume from existing result files; inspect their paths and resume logic before rerunning experiments.
 
-## Paper
-
-**A Task-Oriented Multi-Agent Framework for Complex Wearable Health Analysis**
-
-Author: Kunpeng Yang
-
-arXiv: [https://arxiv.org/abs/2609.24107](https://arxiv.org/abs/2609.24107)
-
-DOI: [https://doi.org/10.48550/arXiv.2609.24107](https://doi.org/10.48550/arXiv.2609.24107)
-
-Category: Multiagent Systems (cs.MA)
-
-## Citation
-
-```bibtex
-@article{yang2026taskoriented,
-  title={A Task-Oriented Multi-Agent Framework for Complex Wearable Health Analysis},
-  author={Yang, Kunpeng},
-  journal={arXiv preprint arXiv:2609.24107},
-  year={2026},
-  doi={10.48550/arXiv.2609.24107}
-}
-```
 
 ## Disclaimer
 

@@ -2,7 +2,7 @@
 
 # WearableDeviceAgents
 
-**Task-Oriented Multi-Agent Framework for Wearable Health Analysis**
+**面向可穿戴设备健康数据分析的任务驱动型多智能体研究框架**
 
 Multi-Intent Recognition · Task Decomposition · Explicit Dependencies · Structured Retrieval
 
@@ -11,66 +11,77 @@ Multi-Intent Recognition · Task Decomposition · Explicit Dependencies · Struc
 ![DeepSeek](https://img.shields.io/badge/LLM-DeepSeek-4D6BFE)
 [![License](https://img.shields.io/badge/License-MIT-2F855A)](LICENSE)
 
-**English** | [简体中文](README_CN.md)
+**简体中文** | [English](README_EN.md)
 
-[Overview](#overview) · [Methodology](#methodology) · [Dataset](#synthetic-dataset) · [Results](#experiments--results) · [Quick Start](#quick-start)
+[项目概述](#项目概述) · [核心方法](#核心方法) · [合成数据集](#合成数据集) · [实验结果](#实验结果) · [快速开始](#快速开始)
 
 </div>
 
-| Query Accuracy | Token Reduction | Intent Coverage | Intent Multiset Jaccard |
-| :---: | :---: | :---: | :---: |
-| **98.33%** | **54.35%** | **100.00%** | **94.37%** |
-| 1,500 questions | Mean query tokens vs. direct LLM | 180 questions | 180 questions |
+<table align="center">
+  <tbody>
+    <tr>
+      <td align="center" width="25%"><h2>98.33%</h2><strong>查询准确率</strong><br><sub>1,500 个问题</sub></td>
+      <td align="center" width="25%"><h2>54.35%</h2><strong>平均 Token 降幅</strong><br><sub>相对直接 LLM 查询基线</sub></td>
+      <td align="center" width="25%"><h2>100.00%</h2><strong>意图覆盖率</strong><br><sub>180 个问题</sub></td>
+      <td align="center" width="25%"><h2>94.37%</h2><strong>意图多重集合 Jaccard</strong><br><sub>180 个问题</sub></td>
+    </tr>
+  </tbody>
+</table>
 
-<sub>Historical results recomputed from saved experimental outputs. Query accuracy is LLM-judged; intent coverage measures recovery of reference intent types. These are not clinical performance metrics.</sub>
+<sub>以上来自仓库历史实验输出的重新统计。查询准确率由 LLM 判分；意图覆盖率衡量参考意图类型的覆盖情况，不属于临床性能指标。</sub>
 
-## Overview
+## 项目概述
 
-WearableDeviceAgents is a task-oriented, LLM-powered multi-agent research framework for natural-language analysis of structured wearable-device health records.
+WearableDeviceAgents 是一个面向结构化可穿戴设备健康记录的 LLM 多智能体研究框架，旨在通过自然语言完成复杂的健康数据查询、分析和健康支持建议生成任务。
 
-Instead of always submitting complete wearable records to a single LLM, the framework decomposes complex questions into independent intents and executable tasks, coordinates specialized agents, and aggregates intent-level results.
+与默认将全部记录交给单一 LLM 的方式不同，本框架将复杂问题拆分为独立意图与可执行任务，通过专业 Agent 协作完成任务，并聚合各意图的结果。
 
-The research focuses on four complementary capabilities:
+项目重点研究四项技术：
 
-- **Multi-intent recognition and task decomposition:** identify query, analysis, and advice intents and construct typed task sequences.
-- **Explicit dependency modeling:** isolate intent-local task results and route only explicitly required preceding results in the default execution mode.
-- **Structured temporal retrieval:** translate natural-language time constraints into date lists and retrieve the corresponding records in Python.
-- **Traceable multi-agent execution:** retain task descriptions, dependency information, intermediate responses, final answers, and token usage.
+- **多意图识别与任务分解：** 识别查询、分析和建议意图，构建带任务类型的执行序列。
+- **显式任务依赖建模：** 隔离不同意图的任务结果，默认仅传递当前任务显式依赖的前序结果。
+- **结构化时间检索：** 将自然语言时间约束转换为日期列表，通过 Python 选择相关记录。
+- **可追踪的多智能体执行：** 保留任务描述、依赖信息、中间回答、最终回答及 Token 使用量。
 
-## Framework
+## 总体框架
 
 <p align="center">
-  <img src="assets/framework.png" width="900" alt="WearableDeviceAgents framework illustration">
+  <img src="assets/framework.png" width="900" alt="WearableDeviceAgents 总体框架示意">
 </p>
 
-<sub>Original framework illustration. The explicit dependency execution mechanism in the current implementation is described in Methodology.</sub>
+<sub>原有总体框架示意图；当前代码中的显式依赖执行机制见核心方法章节。</sub>
 
-| Agent | Responsibility | Implementation |
-| --- | --- | --- |
-| **Manager Agent** | Recognize intents, decompose tasks, validate dependencies, dispatch specialized agents and aggregate results. | [manager_agent.py](agent_s/manager_agent.py) |
-| **Query Agent** | Parse temporal constraints, select structured records and generate query answers. | [query_agent.py](agent_s/query_agent.py) |
-| **Analyse Agent** | Analyze retrieved evidence and user background, including multi-indicator trends. | [analyse_agents.py](agent_s/analyse_agents.py) |
-| **Advice Agent** | Generate structured health-support suggestions using user context and dependent task results. | [advice_agent.py](agent_s/advice_agent.py) |
+<table>
+  <thead>
+    <tr><th align="left">Agent</th><th align="left">核心职责</th><th align="left">实现</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left" valign="middle"><strong>Manager Agent</strong></td><td align="left" valign="middle">多意图识别、任务分解、依赖校验、专业 Agent 调度与结果聚合</td><td align="left" valign="middle"><a href="agent_s/manager_agent.py">manager_agent.py</a></td></tr>
+    <tr><td align="left" valign="middle"><strong>Query Agent</strong></td><td align="left" valign="middle">时间约束解析、结构化记录选择与查询回答</td><td align="left" valign="middle"><a href="agent_s/query_agent.py">query_agent.py</a></td></tr>
+    <tr><td align="left" valign="middle"><strong>Analyse Agent</strong></td><td align="left" valign="middle">结合查询证据与用户背景进行数据分析和多指标趋势总结</td><td align="left" valign="middle"><a href="agent_s/analyse_agents.py">analyse_agents.py</a></td></tr>
+    <tr><td align="left" valign="middle"><strong>Advice Agent</strong></td><td align="left" valign="middle">根据用户背景及依赖任务结果生成结构化健康支持建议</td><td align="left" valign="middle"><a href="agent_s/advice_agent.py">advice_agent.py</a></td></tr>
+  </tbody>
+</table>
 
-## Methodology
+## 核心方法
 
-### 1. Multi-intent recognition
+### 1. 多意图识别
 
-A user question $Q$ is decomposed into an ordered sequence of intents:
+将用户问题 $Q$ 分解为有序的独立意图序列：
 
 $$
 Q\longrightarrow (I_1,I_2,\ldots,I_n)
 $$
 
-Each intent is classified as `query`, `analyse`, or `advice`. The Manager Agent retains each intent's content and its associated temporal and indicator constraints in task descriptions.
+意图类型包括 `query`（查询）、`analyse`（分析）和 `advice`（建议）。Manager Agent 在任务描述中保留意图内容、时间条件与相关指标要求。
 
-### 2. Explicit task dependencies
+### 2. 显式任务依赖建模
 
-For each intent, the task sequence defines a directed acyclic dependency graph $G_i=(V_i,E_i)$, where vertices are tasks and directed edges point from prerequisites to dependent tasks.
+对每个意图，任务序列构成有向无环依赖图 $G_i=(V_i,E_i)$，其中节点表示任务，有向边由前置任务指向依赖它的任务。
 
-Each task is represented by four fields: `task_id`, `task_type`, `task_description`, and `dependencies`.
+每个任务包含 `task_id`、`task_type`、`task_description` 和 `dependencies` 四个字段。
 
-Illustrative task sequence (not a recorded execution):
+任务序列示例（非实际运行记录）：
 
 ```text
 Intent: analyse activity and sleep trends
@@ -80,138 +91,168 @@ Intent: analyse activity and sleep trends
               | dependencies: [t1, t2]
 ```
 
-The current Manager Agent validates the following structural constraints:
+当前 Manager Agent 对任务结构进行校验：
 
-- Task IDs are unique within an intent; dependencies refer only to earlier tasks within that intent.
-- Query tasks have no dependencies; analysis tasks depend on one or more query tasks.
-- The final task type matches the intent type.
-- Each intent maintains its own task-result store.
+- 同一意图内任务 ID 唯一，依赖只能指向本意图中此前定义的任务。
+- Query Task 无依赖；Analyse Task 至少依赖一个 Query Task，且只能依赖查询任务。
+- 最终任务类型与原始意图类型一致。
+- 每个意图维护独立的任务结果存储。
 
-Tasks execute sequentially in their validated order, with deterministic dispatch by task type. In the default `explicit` mode, non-query tasks receive only the preceding results explicitly named by their dependencies, alongside user background information. The `all_previous` mode exposes all earlier results in the same intent for dependency-mode comparisons.
+任务按校验后的顺序串行执行，根据任务类型确定性地选择专业 Agent。默认 `explicit` 模式下，非查询任务接收用户背景和明确依赖的前序任务结果；`all_previous` 模式提供同一意图中全部前序结果，为依赖传递模式对照实验提供接口。
 
-The Manager Agent aggregates the terminal task answers across intents. Its return object contains the final answer (`co_output`), total reported tokens (`tokens_used`), intermediate task results (`answer_dict_s`), and execution structure (`agent_tree_dict`).
+Manager Agent 聚合各意图的最终任务回答，返回最终回答（`co_output`）、累计报告的 Token 数（`tokens_used`）、中间任务结果（`answer_dict_s`）与执行结构（`agent_tree_dict`）。
 
-[Manager Agent implementation](agent_s/manager_agent.py)
+[Manager Agent 源码](agent_s/manager_agent.py)
 
 ## Query Agent
 
 <p align="center">
-  <img src="assets/query_agent.png" width="850" alt="Query Agent workflow illustration">
+  <img src="assets/query_agent.png" width="850" alt="Query Agent 查询流程示意">
 </p>
 
-The Query Agent combines LLM-based temporal parsing with Python-based record selection:
+Query Agent 将 LLM 时间语义解析与 Python 结构化数据筛选结合：
 
-1. Use the last recorded date as the reference date for relative temporal expressions.
-2. Ask the LLM to extract a structured list of dates from the question.
-3. Select the matching daily records in Python and convert the records and user profile into readable context.
-4. Generate a natural-language answer from the selected context.
+1. 以用户最后一条记录的日期作为相对时间表达的参考日期。
+2. 通过 LLM 将自然语言问题中的时间约束解析为结构化日期列表。
+3. 通过 Python 筛选对应日期记录，并将其与用户画像转换为可读上下文。
+4. 基于筛选后的上下文生成自然语言查询回答。
 
-If the extracted date list is empty, the current implementation uses the full record. Date filtering is performed by Python; answer generation and analysis remain model-based.
+当解析出的日期列表为空时，当前实现使用完整记录。日期筛选由 Python 完成，回答生成与分析仍由模型负责。
 
-This mechanism avoids supplying irrelevant dates to the LLM when a temporal subset is identified. Its historical query evaluation shows a substantial reduction in mean token consumption while maintaining a high LLM-judged accuracy.
+这一机制能够在识别出时间子集时避免向模型发送无关日期记录。历史查询评价表明，在保持较高 LLM 判分准确率的同时，平均 Token 消耗大幅下降。
 
-[Query Agent implementation](agent_s/query_agent.py) · [Data conversion](utils/convert_data.py)
+[Query Agent 源码](agent_s/query_agent.py) · [数据转换](utils/convert_data.py)
 
-## Synthetic Dataset
+## 合成数据集
 
-The repository includes LLM-generated smartwatch user profiles and structured wearable records for research experiments.
+仓库包含由 LLM 生成的智能手表用户画像与结构化可穿戴设备记录，用于研究实验。
 
-| Dataset component | Scale |
-| --- | ---: |
-| [Synthetic user profiles](data/role_list_en_10000.json) | **10,000** |
-| [User record files](data/roles_data_en_10000/) | **1,000** |
-| Dated entries in the released records | **29,561** |
-| Date range | March 1–31, 2026 |
+<table>
+  <thead>
+    <tr><th align="left">数据组成</th><th align="center">规模</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left" valign="middle"><a href="data/role_list_en_10000.json">合成用户画像</a></td><td align="center" valign="middle"><strong>10,000</strong></td></tr>
+    <tr><td align="left" valign="middle"><a href="data/roles_data_en_10000/">用户记录文件</a></td><td align="center" valign="middle"><strong>1,000</strong></td></tr>
+    <tr><td align="left" valign="middle">已公开记录中的日期条目</td><td align="center" valign="middle"><strong>29,561</strong></td></tr>
+    <tr><td align="left" valign="middle">日期范围</td><td align="center" valign="middle">2026 年 3 月 1—31 日</td></tr>
+  </tbody>
+</table>
 
-Record counts vary by user. The dataset directory name does not indicate the number of released record files.
+不同用户的记录数量有所不同；数据目录名称不代表实际公开的文件数量。
 
-| Data category | Included information |
-| --- | --- |
-| User profile | Demographics, lifestyle, medical history |
-| Daily activity | Steps, calories, sedentary counts |
-| Exercise | Activity type, duration, time and energy expenditure |
-| Sleep | Sleep onset, duration and sleep score |
-| Health monitoring | Blood oxygen and synthetic event indicators for atrial fibrillation, premature heartbeats and sleep apnea |
+<table>
+  <thead>
+    <tr><th align="left">数据维度</th><th align="left">内容</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left" valign="middle">用户画像</td><td align="left" valign="middle">人口属性、生活习惯与病史</td></tr>
+    <tr><td align="left" valign="middle">日常活动</td><td align="left" valign="middle">步数、热量、久坐次数</td></tr>
+    <tr><td align="left" valign="middle">运动记录</td><td align="left" valign="middle">运动类型、持续时间、时间与能量消耗</td></tr>
+    <tr><td align="left" valign="middle">睡眠</td><td align="left" valign="middle">入睡时间、睡眠时长与睡眠评分</td></tr>
+    <tr><td align="left" valign="middle">健康监测</td><td align="left" valign="middle">血氧及房颤、早搏、睡眠呼吸暂停等合成事件指标</td></tr>
+  </tbody>
+</table>
 
-The data are synthetic, not real patient records or a clinically validated dataset. Dataset fields and the fields consumed by individual agents need not be identical.
+所有数据为合成研究数据，不是真实患者记录或经过临床验证的数据集。数据集包含的字段与各 Agent 实际使用的字段不必完全一致。
 
-[Example record](data/roles_data_en_10000/role_data_1.json) · [Profile generation](agent_s/generate_role_agent.py) · [Wearable record generation](agent_s/generate_data_agent.py)
+[记录示例](data/roles_data_en_10000/role_data_1.json) · [用户画像生成](agent_s/generate_role_agent.py) · [可穿戴记录生成](agent_s/generate_data_agent.py)
 
-## Experiments & Results
+## 实验结果
 
-All results below are recomputed from the bundled historical JSON outputs, not a new model run. The direct LLM baseline receives the user's records without the specialized multi-agent pipeline. The saved outputs do not establish the exact model version or dependency mode used in the historical runs; they are not an ablation result for the current explicit dependency mechanism.
+以下结果均由仓库保存的历史 JSON 输出重新统计，而非重新运行模型所得。直接 LLM 基线直接使用用户记录进行回答。已有输出不能确定历史实验的具体模型版本或依赖传递模式，因此不能将其作为当前显式依赖机制的消融结果。
 
-### 1. Query accuracy and token efficiency
+### 1. 查询准确率与 Token 效率
 
-**1,500 questions across 300 synthetic users.** Accuracy is determined by LLM judging.
+**300 个合成用户、1,500 个问题**，查询准确率由 LLM 判分。
 
-| Metric | Query Agent | Direct LLM |
-| --- | ---: | ---: |
-| Query accuracy | **98.33%** | 97.87% |
-| Mean tokens per query | **3,135.73** | 6,869.12 |
+<table>
+  <thead>
+    <tr><th align="left">指标</th><th align="center">Query Agent</th><th align="center">直接 LLM</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left" valign="middle">查询准确率</td><td align="center" valign="middle"><strong>98.33%</strong></td><td align="center" valign="middle">97.87%</td></tr>
+    <tr><td align="left" valign="middle">平均每次查询 Token 数</td><td align="center" valign="middle"><strong>3,135.73</strong></td><td align="center" valign="middle">6,869.12</td></tr>
+  </tbody>
+</table>
 
-Mean reported token use decreased by **54.35%**, while query accuracy was 0.47 percentage points higher in this evaluation.
+在这组实验中，平均报告的 Token 消耗降低 **54.35%**，查询准确率提高 0.47 个百分点。
 
-[Evaluation code](experiment/query_agent_evaluation/) · [Saved judgments](experiment/query_agent_evaluation/query_answer_judge.json)
+[评价代码](experiment/query_agent_evaluation/) · [历史判分数据](experiment/query_agent_evaluation/query_answer_judge.json)
 
-### 2. Multi-intent recognition
+### 2. 多意图识别
 
-**180 questions across 30 synthetic users.**
+**30 个合成用户、180 个问题。**
 
-| Metric | Result |
-| --- | ---: |
-| Intent coverage (MIC) | **100.00%** |
-| Intent multiset Jaccard | **94.37%** |
+<table>
+  <thead>
+    <tr><th align="left">指标</th><th align="center">结果</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left" valign="middle">意图覆盖率（MIC）</td><td align="center" valign="middle"><strong>100.00%</strong></td></tr>
+    <tr><td align="left" valign="middle">意图多重集合 Jaccard</td><td align="center" valign="middle"><strong>94.37%</strong></td></tr>
+  </tbody>
+</table>
 
-Let $P$ and $R$ denote the predicted and reference intent collections. Coverage measures recovery of distinct reference types:
+设 $P$ 和 $R$ 分别为预测和参考意图集合（允许重复类型），意图覆盖率衡量不同参考意图类型的覆盖情况：
 
 $$
 \mathrm{MIC}=\frac{|\operatorname{set}(P)\cap\operatorname{set}(R)|}{|\operatorname{set}(R)|}
 $$
 
-Multiset Jaccard also accounts for repeated and extra predicted intent types, using the count $c_k$ of type $k$:
+多重集合 Jaccard 进一步考虑重复类型与额外预测，$c_k$ 表示类型 $k$ 的出现次数：
 
 $$
 J_{\mathrm{multi}}=\frac{\sum_k\min(c_k^P,c_k^R)}{\sum_k\max(c_k^P,c_k^R)}
 $$
 
-Scores are averaged across questions. Complete coverage does not imply that every predicted intent collection exactly matches its reference.
+指标按问题取平均。覆盖率为 100% 并不代表每个预测意图集合都与参考完全一致。
 
-[Evaluation code](experiment/mult_intent_task_evaluation/) · [Saved predictions](experiment/mult_agents_evaluation/mult_agent_answer_s.json)
+[评价代码](experiment/mult_intent_task_evaluation/) · [历史预测结果](experiment/mult_agents_evaluation/mult_agent_answer_s.json)
 
-### 3. Multi-agent answer quality
+### 3. 多智能体回答质量
 
-**180 questions across 30 synthetic users.** Mean LLM-assigned scores on a 1–5 scale:
+**30 个合成用户、180 个问题**，采用 LLM 在 1–5 分量表上的平均评分。
 
-| Dimension | WearableDeviceAgents | Direct LLM |
-| --- | ---: | ---: |
-| Trustworthiness | **3.77** | 3.45 |
-| Transparency | **3.94** | 3.06 |
-| Actionability | 3.00 | **3.17** |
+<table>
+  <thead>
+    <tr><th align="left">评价维度</th><th align="center">WearableDeviceAgents</th><th align="center">直接 LLM</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left" valign="middle">Trustworthiness（可信度）</td><td align="center" valign="middle"><strong>3.77</strong></td><td align="center" valign="middle">3.45</td></tr>
+    <tr><td align="left" valign="middle">Transparency（透明度）</td><td align="center" valign="middle"><strong>3.94</strong></td><td align="center" valign="middle">3.06</td></tr>
+    <tr><td align="left" valign="middle">Actionability（可操作性）</td><td align="center" valign="middle">3.00</td><td align="center" valign="middle"><strong>3.17</strong></td></tr>
+  </tbody>
+</table>
 
-The largest observed score difference favors transparency. The multi-agent evaluation input includes extracted evidence and task traces alongside the final answer, so the scores reflect that evaluation protocol rather than an answer-only comparison.
+其中透明度评分差异最为突出。多智能体评价输入包含最终回答、提取的证据与任务执行轨迹，评分反映这一评价协议下的表现，而非仅对最终回答的比较。
 
-[Scoring code](experiment/mult_agents_evaluation/score_mult_agents.py) · [Saved scores](experiment/mult_agents_evaluation/mult_agent_scores.json)
+[评分代码](experiment/mult_agents_evaluation/score_mult_agents.py) · [历史评分](experiment/mult_agents_evaluation/mult_agent_scores.json)
 
-### 4. Multi-dimensional trend analysis
+### 4. 多维趋势分析
 
-**100 questions across 10 synthetic users.** Mean LLM-assigned scores on the same 1–5 scale:
+**10 个合成用户、100 个问题**，采用相同的 LLM 评分量表。
 
-| Dimension | WearableDeviceAgents | Direct LLM |
-| --- | ---: | ---: |
-| Trustworthiness | **4.50** | 4.33 |
-| Transparency | **4.14** | 3.92 |
-| Actionability | **1.65** | 1.62 |
+<table>
+  <thead>
+    <tr><th align="left">评价维度</th><th align="center">WearableDeviceAgents</th><th align="center">直接 LLM</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left" valign="middle">Trustworthiness（可信度）</td><td align="center" valign="middle"><strong>4.50</strong></td><td align="center" valign="middle">4.33</td></tr>
+    <tr><td align="left" valign="middle">Transparency（透明度）</td><td align="center" valign="middle"><strong>4.14</strong></td><td align="center" valign="middle">3.92</td></tr>
+    <tr><td align="left" valign="middle">Actionability（可操作性）</td><td align="center" valign="middle"><strong>1.65</strong></td><td align="center" valign="middle">1.62</td></tr>
+  </tbody>
+</table>
 
-The multi-agent scoring input likewise includes evidence and task traces. These are research evaluation scores, not measures of medical diagnostic accuracy or clinical effectiveness.
+多智能体评分输入同样包含证据与任务轨迹。上述评分为研究评价指标，不代表医学诊断准确率或临床有效性。
 
-[Scoring code](experiment/mult_agents_evaluation/score_mult_dim_trend.py) · [Saved scores](experiment/mult_agents_evaluation/mult_dim_trend_scores.json)
+[评分代码](experiment/mult_agents_evaluation/score_mult_dim_trend.py) · [历史评分](experiment/mult_agents_evaluation/mult_dim_trend_scores.json)
 
-## Quick Start
+## 快速开始
 
-### Installation
+### 安装环境
 
-Use Python 3.12 (the repository specifies 3.12.13), preferably in a virtual environment. The bundled requirements target a Windows environment, include `pywin32`, and use the Tencent Cloud PyPI mirror. Other platforms may require a platform-specific dependency adjustment.
+建议使用 Python 3.12（仓库指定 3.12.13）及独立虚拟环境。当前依赖清单面向 Windows，包含 `pywin32`，使用腾讯云 PyPI 镜像；其他平台可能需要调整平台相关依赖。
 
 ```bash
 git clone https://github.com/yangkunpeng-coder/WearableDeviceAgents.git
@@ -219,32 +260,37 @@ cd WearableDeviceAgents
 python -m pip install -r requirements.txt
 ```
 
-### Model configuration
+### 模型配置
 
-Set API keys in the process environment before starting Python.
+启动 Python 前设置进程环境变量。
 
-Windows PowerShell:
+Windows PowerShell：
 
 ```powershell
 $env:DEEPSEEK_API_KEY = "YOUR_API_KEY"
 ```
 
-Linux / macOS shell (after preparing compatible dependencies):
+Linux / macOS（准备好兼容依赖后）：
 
 ```bash
 export DEEPSEEK_API_KEY="YOUR_API_KEY"
 ```
 
-| Environment variable | Purpose |
-| --- | --- |
-| `DEEPSEEK_API_KEY` | Required by the example's DeepSeek brain |
-| `DASHSCOPE_API_KEY` | Optional, for Qwen through the AgentScope configuration |
+<table>
+  <thead>
+    <tr><th align="left">环境变量</th><th align="left">用途</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left" valign="middle"><code>DEEPSEEK_API_KEY</code></td><td align="left" valign="middle">下方示例所用 DeepSeek brain 的 API 密钥</td></tr>
+    <tr><td align="left" valign="middle"><code>DASHSCOPE_API_KEY</code></td><td align="left" valign="middle">可选，用于 AgentScope 配置中的 Qwen 模型</td></tr>
+  </tbody>
+</table>
 
-The current [DeepSeek brain](brain_s/deepseek_v4_pro.py) uses `deepseek-v4-pro` at `https://api.deepseek.com`. The separate [AgentScope configuration](agent_s/agent_config.py), also used by query judging, selects `deepseek-chat` or `qwen3-max`. These are current source settings, not verified model identifiers for the historical outputs. Keys are read from process environment variables.
+当前 [DeepSeek brain](brain_s/deepseek_v4_pro.py) 调用 `https://api.deepseek.com` 的 `deepseek-v4-pro`。独立的 [AgentScope 配置](agent_s/agent_config.py) 使用 `deepseek-chat` 或 `qwen3-max`，也用于查询判分。上述为现有源码配置，不代表历史输出已确认使用这些模型。密钥通过进程环境变量读取。
 
-### Run a multi-agent analysis
+### 调用多智能体分析
 
-Run the following example from the repository root. It uses a bundled synthetic record and calls the model API.
+在仓库根目录执行以下 Python 示例，使用仓库内合成记录并调用模型 API。
 
 ```python
 import json
@@ -276,9 +322,9 @@ print("Tokens:", result.tokens_used)
 print(json.dumps(result.agent_tree_dict, ensure_ascii=False, indent=2))
 ```
 
-## Experiment Reproduction
+## 实验复现
 
-The repository provides saved predictions, evaluation scripts, scoring outputs and statistics code. After installing dependencies, reproduce the bundled query, intent and trend statistics without API calls from the repository root:
+仓库提供历史预测、评价脚本、评分输出和统计代码。安装依赖后，在仓库根目录运行以下命令，无需调用模型 API 即可统计已有查询、意图和趋势评价结果：
 
 ```bash
 python -c "import os, runpy, sys; sys.path.insert(0, os.getcwd()); os.chdir('experiment/query_agent_evaluation'); runpy.run_module('experiment.query_agent_evaluation.statistics_query_result', run_name='__main__')"
@@ -286,29 +332,34 @@ python -c "import os, runpy, sys; sys.path.insert(0, os.getcwd()); os.chdir('exp
 python -c "import os, runpy, sys; sys.path.insert(0, os.getcwd()); os.chdir('experiment/mult_agents_evaluation'); runpy.run_module('experiment.mult_agents_evaluation.statistics_score', run_name='__main__')"
 ```
 
-The three commands report query accuracy and mean tokens, intent coverage and multiset Jaccard, and trend quality scores, respectively. The general answer quality means are available by aggregating the corresponding fields in [mult_agent_scores.json](experiment/mult_agents_evaluation/mult_agent_scores.json).
+三个命令分别输出查询准确率及平均 Token 数、意图覆盖率及多重集合 Jaccard、趋势质量评分。通用回答质量均值可由 [mult_agent_scores.json](experiment/mult_agents_evaluation/mult_agent_scores.json) 中相应字段聚合计算。
 
-Fresh inference and scoring require API credentials and may incur costs. The experiment scripts support resuming from existing result files; review their input/output paths and resume behavior before running them.
+重新运行推理或评分需要 API 密钥，并可能产生费用。实验脚本支持从已有输出继续运行，执行前请确认输入输出路径及续跑行为。
 
-## Repository Structure
+## 项目结构
 
-| Path | Responsibility |
-| --- | --- |
-| [agent_s/](agent_s/) | Manager, Query, Analyse, Advice and synthetic data generation agents |
-| [brain_s/](brain_s/) | LLM adapters |
-| [base_class/](base_class/) | Agent, brain and memory abstractions |
-| [data/](data/) | Synthetic profiles and wearable records |
-| [experiment/query_agent_evaluation/](experiment/query_agent_evaluation/) | Query generation, direct baseline, judging and statistics |
-| [experiment/mult_intent_task_evaluation/](experiment/mult_intent_task_evaluation/) | Multi-intent question generation and metrics |
-| [experiment/mult_agents_evaluation/](experiment/mult_agents_evaluation/) | Multi-agent answers, trend experiments, baselines and scoring |
-| [experiment/visual/](experiment/visual/) | Task structure visualization utilities |
-| [assets/](assets/) · [utils/](utils/) | Framework illustrations and data processing utilities |
-| [requirements.txt](requirements.txt) | Environment dependencies |
+<table>
+  <thead>
+    <tr><th align="left">路径</th><th align="left">职责</th></tr>
+  </thead>
+  <tbody>
+    <tr><td align="left" valign="middle"><a href="agent_s/">agent_s/</a></td><td align="left" valign="middle">Manager、Query、Analyse、Advice 及合成数据生成 Agent</td></tr>
+    <tr><td align="left" valign="middle"><a href="brain_s/">brain_s/</a></td><td align="left" valign="middle">LLM 适配接口</td></tr>
+    <tr><td align="left" valign="middle"><a href="base_class/">base_class/</a></td><td align="left" valign="middle">Agent、Brain 与 Memory 基础抽象</td></tr>
+    <tr><td align="left" valign="middle"><a href="data/">data/</a></td><td align="left" valign="middle">合成用户画像与可穿戴记录</td></tr>
+    <tr><td align="left" valign="middle"><a href="experiment/query_agent_evaluation/">experiment/query_agent_evaluation/</a></td><td align="left" valign="middle">查询问题生成、直接基线、判分与统计</td></tr>
+    <tr><td align="left" valign="middle"><a href="experiment/mult_intent_task_evaluation/">experiment/mult_intent_task_evaluation/</a></td><td align="left" valign="middle">多意图问题生成与评价指标</td></tr>
+    <tr><td align="left" valign="middle"><a href="experiment/mult_agents_evaluation/">experiment/mult_agents_evaluation/</a></td><td align="left" valign="middle">多智能体回答、趋势实验、基线与评分</td></tr>
+    <tr><td align="left" valign="middle"><a href="experiment/visual/">experiment/visual/</a></td><td align="left" valign="middle">任务结构可视化工具</td></tr>
+    <tr><td align="left" valign="middle"><a href="assets/">assets/</a> · <a href="utils/">utils/</a></td><td align="left" valign="middle">框架图片与数据处理工具</td></tr>
+    <tr><td align="left" valign="middle"><a href="requirements.txt">requirements.txt</a></td><td align="left" valign="middle">环境依赖</td></tr>
+  </tbody>
+</table>
 
-## License
+## 许可证
 
-The repository code is available under the [MIT License](LICENSE). External models and services are subject to their respective terms.
+仓库代码采用 [MIT License](LICENSE)。外部模型与服务遵循各自的许可和使用条件。
 
-## Disclaimer
+## 免责声明
 
-WearableDeviceAgents is a research prototype, not a medical device. Its synthetic data, model-generated suggestions and experimental scores should not be used for diagnosis, treatment or professional medical decision-making.
+WearableDeviceAgents 是研究原型，不是医疗器械。合成数据、模型生成建议及实验评分不应用于疾病诊断、治疗或专业医疗决策。

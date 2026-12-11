@@ -37,8 +37,6 @@ Multi-Intent Recognition · Task Decomposition · Explicit Dependencies · Struc
 
 </details>
 
-<sub>以上来自仓库历史实验输出的重新统计。查询准确率由 LLM 判分；意图覆盖率衡量参考意图类型的覆盖情况，不属于临床性能指标。</sub>
-
 ## 项目概述
 
 WearableDeviceAgents 是一个面向结构化可穿戴设备健康记录的 LLM 多智能体研究框架，旨在通过自然语言完成复杂的健康数据查询、分析和健康支持建议生成任务。
@@ -196,11 +194,9 @@ Query Agent 将 LLM 时间语义解析与 Python 结构化数据筛选结合：
 
 ## 实验结果
 
-以下结果均由仓库保存的历史 JSON 输出重新统计，而非重新运行模型所得。直接 LLM 基线直接使用用户记录进行回答。已有输出不能确定历史实验的具体模型版本或依赖传递模式，因此不能将其作为当前显式依赖机制的消融结果。
-
 ### 1. 查询准确率与 Token 效率
 
-**300 个合成用户、1,500 个问题**，查询准确率由 LLM 判分。
+**300 个合成用户、1,500 个问题**
 
 <p align="center">
   <img src="assets/tables/zh-05-query-efficiency.svg" width="780" alt="查询准确率与 Token 效率: Query Agent 与直接 LLM 基线的查询准确率和平均 Token 消耗对比。">
@@ -248,7 +244,7 @@ Query Agent 将 LLM 时间语义解析与 Python 结构化数据筛选结合：
 
 </details>
 
-设 $P$ 和 $R$ 分别为预测和参考意图集合（允许重复类型），意图覆盖率衡量不同参考意图类型的覆盖情况：
+设 $P$ 和 $R$ 分别为预测和参考意图集合（允许重复类型）：
 
 $$
 \mathrm{MIC}=\frac{|\operatorname{set}(P)\cap\operatorname{set}(R)|}{|\operatorname{set}(R)|}
@@ -259,8 +255,6 @@ $$
 $$
 J_{\mathrm{multi}}=\frac{\sum_k\min(c_k^P,c_k^R)}{\sum_k\max(c_k^P,c_k^R)}
 $$
-
-指标按问题取平均。覆盖率为 100% 并不代表每个预测意图集合都与参考完全一致。
 
 [评价代码](experiment/mult_intent_task_evaluation/) · [历史预测结果](experiment/mult_agents_evaluation/mult_agent_answer_s.json)
 

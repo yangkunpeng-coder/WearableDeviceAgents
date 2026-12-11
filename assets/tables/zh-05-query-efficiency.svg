@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="122" viewBox="0 0 780 122" role="img" aria-labelledby="table-title table-desc">
+<title id="table-title">查询准确率与 Token 效率</title><desc id="table-desc">Query Agent 与直接 LLM 基线的查询准确率和平均 Token 消耗对比。 指标. Query Agent. 直接 LLM. 查询准确率. 98.33%. 97.87%. 平均每次查询 Token 数. 3,135.73. 6,869.12</desc>
+<rect x="0" y="5" width="780" height="40" fill="#f1f3f5"/>
+<line x1="0" y1="5" x2="780" y2="5" stroke="#555b61" stroke-width="1.4"/>
+<text x="12" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">指标</text>
+<text x="442.5" y="29" text-anchor="middle" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">Query Agent</text>
+<text x="667.5" y="29" text-anchor="middle" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">直接 LLM</text>
+<line x1="0" y1="45" x2="780" y2="45" stroke="#555b61" stroke-width="1.1"/>
+<text x="12" y="67" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">查询准确率</text>
+<text x="442.5" y="67" text-anchor="middle" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">98.33%</text>
+<text x="667.5" y="67" text-anchor="middle" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">97.87%</text>
+<line x1="0" y1="81" x2="780" y2="81" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="103" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">平均每次查询 Token 数</text>
+<text x="442.5" y="103" text-anchor="middle" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">3,135.73</text>
+<text x="667.5" y="103" text-anchor="middle" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">6,869.12</text>
+<line x1="0" y1="117" x2="780" y2="117" stroke="#555b61" stroke-width="1.4"/>
+</svg>

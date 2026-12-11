@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="426" viewBox="0 0 780 426" role="img" aria-labelledby="table-title table-desc">
+<title id="table-title">Repository Structure</title><desc id="table-desc">Index of the main directories, experiment modules, assets and dependency files. Path. Responsibility. agent_s/. Manager, Query, Analyse, Advice and synthetic data generation agents. brain_s/. LLM adapters. base_class/. Agent, brain and memory abstractions. data/. Synthetic profiles and wearable records. experiment/query_agent_evaluation/. Query generation, direct baseline, judging and statistics. experiment/mult_intent_task_evaluation/. Multi-intent question generation and metrics. experiment/mult_agents_evaluation/. Multi-agent answers, trend experiments, baselines and scoring. experiment/visual/. Task structure visualization utilities. assets/ · utils/. Framework illustrations and data processing utilities. requirements.txt. Environment dependencies</desc>
+<rect x="0" y="5" width="780" height="40" fill="#f1f3f5"/>
+<line x1="0" y1="5" x2="780" y2="5" stroke="#555b61" stroke-width="1.4"/>
+<text x="12" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">Path</text>
+<text x="292" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">Responsibility</text>
+<line x1="0" y1="45" x2="780" y2="45" stroke="#555b61" stroke-width="1.1"/>
+<text x="12" y="67" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">agent_s/</text>
+<text x="292" y="67" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Manager, Query, Analyse, Advice and synthetic data generation agents</text>
+<line x1="0" y1="81" x2="780" y2="81" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="103" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">brain_s/</text>
+<text x="292" y="103" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">LLM adapters</text>
+<line x1="0" y1="117" x2="780" y2="117" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="139" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">base_class/</text>
+<text x="292" y="139" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Agent, brain and memory abstractions</text>
+<line x1="0" y1="153" x2="780" y2="153" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="175" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">data/</text>
+<text x="292" y="175" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Synthetic profiles and wearable records</text>
+<line x1="0" y1="189" x2="780" y2="189" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="211" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">experiment/query_agent_evaluation/</text>
+<text x="292" y="211" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Query generation, direct baseline, judging and statistics</text>
+<line x1="0" y1="225" x2="780" y2="225" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="246" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">experiment/mult_intent_task_evaluat</text>
+<text x="12" y="264" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">ion/</text>
+<text x="292" y="255" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Multi-intent question generation and metrics</text>
+<line x1="0" y1="277" x2="780" y2="277" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="299" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">experiment/mult_agents_evaluation/</text>
+<text x="292" y="299" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Multi-agent answers, trend experiments, baselines and scoring</text>
+<line x1="0" y1="313" x2="780" y2="313" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="335" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">experiment/visual/</text>
+<text x="292" y="335" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Task structure visualization utilities</text>
+<line x1="0" y1="349" x2="780" y2="349" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="371" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">assets/ · utils/</text>
+<text x="292" y="371" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Framework illustrations and data processing utilities</text>
+<line x1="0" y1="385" x2="780" y2="385" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="407" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">requirements.txt</text>
+<text x="292" y="407" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Environment dependencies</text>
+<line x1="0" y1="421" x2="780" y2="421" stroke="#555b61" stroke-width="1.4"/>
+</svg>

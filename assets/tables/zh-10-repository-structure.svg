@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="426" viewBox="0 0 780 426" role="img" aria-labelledby="table-title table-desc">
+<title id="table-title">项目结构</title><desc id="table-desc">主要目录、实验模块、资源与依赖文件的职责索引。 路径. 职责. agent_s/. Manager、Query、Analyse、Advice 及合成数据生成 Agent. brain_s/. LLM 适配接口. base_class/. Agent、Brain 与 Memory 基础抽象. data/. 合成用户画像与可穿戴记录. experiment/query_agent_evaluation/. 查询问题生成、直接基线、判分与统计. experiment/mult_intent_task_evaluation/. 多意图问题生成与评价指标. experiment/mult_agents_evaluation/. 多智能体回答、趋势实验、基线与评分. experiment/visual/. 任务结构可视化工具. assets/ · utils/. 框架图片与数据处理工具. requirements.txt. 环境依赖</desc>
+<rect x="0" y="5" width="780" height="40" fill="#f1f3f5"/>
+<line x1="0" y1="5" x2="780" y2="5" stroke="#555b61" stroke-width="1.4"/>
+<text x="12" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">路径</text>
+<text x="292" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">职责</text>
+<line x1="0" y1="45" x2="780" y2="45" stroke="#555b61" stroke-width="1.1"/>
+<text x="12" y="67" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">agent_s/</text>
+<text x="292" y="67" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Manager、Query、Analyse、Advice 及合成数据生成 Agent</text>
+<line x1="0" y1="81" x2="780" y2="81" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="103" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">brain_s/</text>
+<text x="292" y="103" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">LLM 适配接口</text>
+<line x1="0" y1="117" x2="780" y2="117" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="139" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">base_class/</text>
+<text x="292" y="139" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Agent、Brain 与 Memory 基础抽象</text>
+<line x1="0" y1="153" x2="780" y2="153" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="175" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">data/</text>
+<text x="292" y="175" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">合成用户画像与可穿戴记录</text>
+<line x1="0" y1="189" x2="780" y2="189" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="211" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">experiment/query_agent_evaluation/</text>
+<text x="292" y="211" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">查询问题生成、直接基线、判分与统计</text>
+<line x1="0" y1="225" x2="780" y2="225" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="246" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">experiment/mult_intent_task_evaluat</text>
+<text x="12" y="264" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">ion/</text>
+<text x="292" y="255" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">多意图问题生成与评价指标</text>
+<line x1="0" y1="277" x2="780" y2="277" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="299" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">experiment/mult_agents_evaluation/</text>
+<text x="292" y="299" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">多智能体回答、趋势实验、基线与评分</text>
+<line x1="0" y1="313" x2="780" y2="313" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="335" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">experiment/visual/</text>
+<text x="292" y="335" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">任务结构可视化工具</text>
+<line x1="0" y1="349" x2="780" y2="349" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="371" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">assets/ · utils/</text>
+<text x="292" y="371" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">框架图片与数据处理工具</text>
+<line x1="0" y1="385" x2="780" y2="385" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="407" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">requirements.txt</text>
+<text x="292" y="407" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">环境依赖</text>
+<line x1="0" y1="421" x2="780" y2="421" stroke="#555b61" stroke-width="1.4"/>
+</svg>

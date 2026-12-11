@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="258" viewBox="0 0 780 258" role="img" aria-labelledby="table-title table-desc">
+<title id="table-title">Agent Responsibilities</title><desc id="table-desc">Responsibilities and source entry points for the Manager, Query, Analyse and Advice agents. Agent. Responsibility. Implementation. Manager Agent. Recognize intents, decompose tasks, validate dependencies, dispatch specialized agents and aggregate results.. manager_agent.py. Query Agent. Parse temporal constraints, select structured records and generate query answers.. query_agent.py. Analyse Agent. Analyze retrieved evidence and user background, including multi-indicator trends.. analyse_agents.py. Advice Agent. Generate structured health-support suggestions using user context and dependent task results.. advice_agent.py</desc>
+<rect x="0" y="5" width="780" height="40" fill="#f1f3f5"/>
+<line x1="0" y1="5" x2="780" y2="5" stroke="#555b61" stroke-width="1.4"/>
+<text x="12" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">Agent</text>
+<text x="192" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">Responsibility</text>
+<text x="632" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">Implementation</text>
+<line x1="0" y1="45" x2="780" y2="45" stroke="#555b61" stroke-width="1.1"/>
+<text x="12" y="75" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Manager Agent</text>
+<text x="192" y="66" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Recognize intents, decompose tasks, validate dependencies,</text>
+<text x="192" y="84" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">dispatch specialized agents and aggregate results.</text>
+<text x="632" y="75" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">manager_agent.py</text>
+<line x1="0" y1="97" x2="780" y2="97" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="127" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Query Agent</text>
+<text x="192" y="118" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Parse temporal constraints, select structured records and</text>
+<text x="192" y="136" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">generate query answers.</text>
+<text x="632" y="127" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">query_agent.py</text>
+<line x1="0" y1="149" x2="780" y2="149" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="179" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Analyse Agent</text>
+<text x="192" y="170" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Analyze retrieved evidence and user background, including</text>
+<text x="192" y="188" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">multi-indicator trends.</text>
+<text x="632" y="179" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">analyse_agents.py</text>
+<line x1="0" y1="201" x2="780" y2="201" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="231" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Advice Agent</text>
+<text x="192" y="222" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Generate structured health-support suggestions using user</text>
+<text x="192" y="240" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">context and dependent task results.</text>
+<text x="632" y="231" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">advice_agent.py</text>
+<line x1="0" y1="253" x2="780" y2="253" stroke="#555b61" stroke-width="1.4"/>
+</svg>

@@ -17,6 +17,13 @@ Multi-Intent Recognition · Task Decomposition · Explicit Dependencies · Struc
 
 </div>
 
+<p align="center">
+  <img src="assets/tables/zh-01-project-overview.svg" width="780" alt="项目概况: 项目关键指标：查询准确率、Token 降幅、意图覆盖率与意图多重集合 Jaccard。">
+</p>
+
+<details>
+<summary>查看原始表格（可复制）</summary>
+
 <table align="center">
   <tbody>
     <tr>
@@ -27,6 +34,8 @@ Multi-Intent Recognition · Task Decomposition · Explicit Dependencies · Struc
     </tr>
   </tbody>
 </table>
+
+</details>
 
 <sub>以上来自仓库历史实验输出的重新统计。查询准确率由 LLM 判分；意图覆盖率衡量参考意图类型的覆盖情况，不属于临床性能指标。</sub>
 
@@ -51,6 +60,13 @@ WearableDeviceAgents 是一个面向结构化可穿戴设备健康记录的 LLM 
 
 <sub>原有总体框架示意图；当前代码中的显式依赖执行机制见核心方法章节。</sub>
 
+<p align="center">
+  <img src="assets/tables/zh-02-agent-roles.svg" width="780" alt="智能体职责: Manager、Query、Analyse 与 Advice Agent 的职责和源码入口。">
+</p>
+
+<details>
+<summary>查看原始表格（可复制）</summary>
+
 <table>
   <thead>
     <tr><th align="left">Agent</th><th align="left">核心职责</th><th align="left">实现</th></tr>
@@ -62,6 +78,8 @@ WearableDeviceAgents 是一个面向结构化可穿戴设备健康记录的 LLM 
     <tr><td align="left" valign="middle"><strong>Advice Agent</strong></td><td align="left" valign="middle">根据用户背景及依赖任务结果生成结构化健康支持建议</td><td align="left" valign="middle"><a href="agent_s/advice_agent.py">advice_agent.py</a></td></tr>
   </tbody>
 </table>
+
+</details>
 
 ## 核心方法
 
@@ -127,6 +145,13 @@ Query Agent 将 LLM 时间语义解析与 Python 结构化数据筛选结合：
 
 仓库包含由 LLM 生成的智能手表用户画像与结构化可穿戴设备记录，用于研究实验。
 
+<p align="center">
+  <img src="assets/tables/zh-03-dataset-scale.svg" width="780" alt="合成数据集规模: 合成用户画像、用户记录文件、日期条目数量和覆盖日期范围。">
+</p>
+
+<details>
+<summary>查看原始表格（可复制）</summary>
+
 <table>
   <thead>
     <tr><th align="left">数据组成</th><th align="center">规模</th></tr>
@@ -139,7 +164,16 @@ Query Agent 将 LLM 时间语义解析与 Python 结构化数据筛选结合：
   </tbody>
 </table>
 
+</details>
+
 不同用户的记录数量有所不同；数据目录名称不代表实际公开的文件数量。
+
+<p align="center">
+  <img src="assets/tables/zh-04-data-categories.svg" width="780" alt="数据维度: 用户画像、日常活动、运动、睡眠和健康监测数据内容。">
+</p>
+
+<details>
+<summary>查看原始表格（可复制）</summary>
 
 <table>
   <thead>
@@ -154,6 +188,8 @@ Query Agent 将 LLM 时间语义解析与 Python 结构化数据筛选结合：
   </tbody>
 </table>
 
+</details>
+
 所有数据为合成研究数据，不是真实患者记录或经过临床验证的数据集。数据集包含的字段与各 Agent 实际使用的字段不必完全一致。
 
 [记录示例](data/roles_data_en_10000/role_data_1.json) · [用户画像生成](agent_s/generate_role_agent.py) · [可穿戴记录生成](agent_s/generate_data_agent.py)
@@ -166,6 +202,13 @@ Query Agent 将 LLM 时间语义解析与 Python 结构化数据筛选结合：
 
 **300 个合成用户、1,500 个问题**，查询准确率由 LLM 判分。
 
+<p align="center">
+  <img src="assets/tables/zh-05-query-efficiency.svg" width="780" alt="查询准确率与 Token 效率: Query Agent 与直接 LLM 基线的查询准确率和平均 Token 消耗对比。">
+</p>
+
+<details>
+<summary>查看原始表格（可复制）</summary>
+
 <table>
   <thead>
     <tr><th align="left">指标</th><th align="center">Query Agent</th><th align="center">直接 LLM</th></tr>
@@ -176,6 +219,8 @@ Query Agent 将 LLM 时间语义解析与 Python 结构化数据筛选结合：
   </tbody>
 </table>
 
+</details>
+
 在这组实验中，平均报告的 Token 消耗降低 **54.35%**，查询准确率提高 0.47 个百分点。
 
 [评价代码](experiment/query_agent_evaluation/) · [历史判分数据](experiment/query_agent_evaluation/query_answer_judge.json)
@@ -183,6 +228,13 @@ Query Agent 将 LLM 时间语义解析与 Python 结构化数据筛选结合：
 ### 2. 多意图识别
 
 **30 个合成用户、180 个问题。**
+
+<p align="center">
+  <img src="assets/tables/zh-06-intent-metrics.svg" width="780" alt="多意图识别指标: 意图覆盖率 MIC 与意图多重集合 Jaccard 指标。">
+</p>
+
+<details>
+<summary>查看原始表格（可复制）</summary>
 
 <table>
   <thead>
@@ -193,6 +245,8 @@ Query Agent 将 LLM 时间语义解析与 Python 结构化数据筛选结合：
     <tr><td align="left" valign="middle">意图多重集合 Jaccard</td><td align="center" valign="middle"><strong>94.37%</strong></td></tr>
   </tbody>
 </table>
+
+</details>
 
 设 $P$ 和 $R$ 分别为预测和参考意图集合（允许重复类型），意图覆盖率衡量不同参考意图类型的覆盖情况：
 
@@ -214,6 +268,13 @@ $$
 
 **30 个合成用户、180 个问题**，采用 LLM 在 1–5 分量表上的平均评分。
 
+<p align="center">
+  <img src="assets/tables/zh-07-answer-quality.svg" width="780" alt="多智能体回答质量: 可信度、透明度和可操作性评分对比。">
+</p>
+
+<details>
+<summary>查看原始表格（可复制）</summary>
+
 <table>
   <thead>
     <tr><th align="left">评价维度</th><th align="center">WearableDeviceAgents</th><th align="center">直接 LLM</th></tr>
@@ -225,6 +286,8 @@ $$
   </tbody>
 </table>
 
+</details>
+
 其中透明度评分差异最为突出。多智能体评价输入包含最终回答、提取的证据与任务执行轨迹，评分反映这一评价协议下的表现，而非仅对最终回答的比较。
 
 [评分代码](experiment/mult_agents_evaluation/score_mult_agents.py) · [历史评分](experiment/mult_agents_evaluation/mult_agent_scores.json)
@@ -232,6 +295,13 @@ $$
 ### 4. 多维趋势分析
 
 **10 个合成用户、100 个问题**，采用相同的 LLM 评分量表。
+
+<p align="center">
+  <img src="assets/tables/zh-08-trend-analysis.svg" width="780" alt="多维趋势分析: 多维趋势分析中可信度、透明度和可操作性评分对比。">
+</p>
+
+<details>
+<summary>查看原始表格（可复制）</summary>
 
 <table>
   <thead>
@@ -243,6 +313,8 @@ $$
     <tr><td align="left" valign="middle">Actionability（可操作性）</td><td align="center" valign="middle"><strong>1.65</strong></td><td align="center" valign="middle">1.62</td></tr>
   </tbody>
 </table>
+
+</details>
 
 多智能体评分输入同样包含证据与任务轨迹。上述评分为研究评价指标，不代表医学诊断准确率或临床有效性。
 
@@ -276,6 +348,13 @@ Linux / macOS（准备好兼容依赖后）：
 export DEEPSEEK_API_KEY="YOUR_API_KEY"
 ```
 
+<p align="center">
+  <img src="assets/tables/zh-09-environment-variables.svg" width="780" alt="模型环境变量: DeepSeek 与 AgentScope 模型配置所需的环境变量。">
+</p>
+
+<details>
+<summary>查看原始表格（可复制）</summary>
+
 <table>
   <thead>
     <tr><th align="left">环境变量</th><th align="left">用途</th></tr>
@@ -285,6 +364,8 @@ export DEEPSEEK_API_KEY="YOUR_API_KEY"
     <tr><td align="left" valign="middle"><code>DASHSCOPE_API_KEY</code></td><td align="left" valign="middle">可选，用于 AgentScope 配置中的 Qwen 模型</td></tr>
   </tbody>
 </table>
+
+</details>
 
 当前 [DeepSeek brain](brain_s/deepseek_v4_pro.py) 调用 `https://api.deepseek.com` 的 `deepseek-v4-pro`。独立的 [AgentScope 配置](agent_s/agent_config.py) 使用 `deepseek-chat` 或 `qwen3-max`，也用于查询判分。上述为现有源码配置，不代表历史输出已确认使用这些模型。密钥通过进程环境变量读取。
 
@@ -338,6 +419,13 @@ python -c "import os, runpy, sys; sys.path.insert(0, os.getcwd()); os.chdir('exp
 
 ## 项目结构
 
+<p align="center">
+  <img src="assets/tables/zh-10-repository-structure.svg" width="780" alt="项目结构: 主要目录、实验模块、资源与依赖文件的职责索引。">
+</p>
+
+<details>
+<summary>查看原始表格（可复制）</summary>
+
 <table>
   <thead>
     <tr><th align="left">路径</th><th align="left">职责</th></tr>
@@ -355,6 +443,11 @@ python -c "import os, runpy, sys; sys.path.insert(0, os.getcwd()); os.chdir('exp
     <tr><td align="left" valign="middle"><a href="requirements.txt">requirements.txt</a></td><td align="left" valign="middle">环境依赖</td></tr>
   </tbody>
 </table>
+
+</details>
+
+
+README 排版规范见 [公式与表格样式指南](docs/README_VISUAL_STYLE.md)。
 
 ## 许可证
 

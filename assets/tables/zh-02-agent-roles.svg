@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="194" viewBox="0 0 780 194" role="img" aria-labelledby="table-title table-desc">
+<title id="table-title">智能体职责</title><desc id="table-desc">Manager、Query、Analyse 与 Advice Agent 的职责和源码入口。 Agent. 核心职责. 实现. Manager Agent. 多意图识别、任务分解、依赖校验、专业 Agent 调度与结果聚合. manager_agent.py. Query Agent. 时间约束解析、结构化记录选择与查询回答. query_agent.py. Analyse Agent. 结合查询证据与用户背景进行数据分析和多指标趋势总结. analyse_agents.py. Advice Agent. 根据用户背景及依赖任务结果生成结构化健康支持建议. advice_agent.py</desc>
+<rect x="0" y="5" width="780" height="40" fill="#f1f3f5"/>
+<line x1="0" y1="5" x2="780" y2="5" stroke="#555b61" stroke-width="1.4"/>
+<text x="12" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">Agent</text>
+<text x="192" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">核心职责</text>
+<text x="632" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">实现</text>
+<line x1="0" y1="45" x2="780" y2="45" stroke="#555b61" stroke-width="1.1"/>
+<text x="12" y="67" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Manager Agent</text>
+<text x="192" y="67" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">多意图识别、任务分解、依赖校验、专业 Agent 调度与结果聚合</text>
+<text x="632" y="67" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">manager_agent.py</text>
+<line x1="0" y1="81" x2="780" y2="81" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="103" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Query Agent</text>
+<text x="192" y="103" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">时间约束解析、结构化记录选择与查询回答</text>
+<text x="632" y="103" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">query_agent.py</text>
+<line x1="0" y1="117" x2="780" y2="117" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="139" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Analyse Agent</text>
+<text x="192" y="139" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">结合查询证据与用户背景进行数据分析和多指标趋势总结</text>
+<text x="632" y="139" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">analyse_agents.py</text>
+<line x1="0" y1="153" x2="780" y2="153" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="175" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Advice Agent</text>
+<text x="192" y="175" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">根据用户背景及依赖任务结果生成结构化健康支持建议</text>
+<text x="632" y="175" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">advice_agent.py</text>
+<line x1="0" y1="189" x2="780" y2="189" stroke="#555b61" stroke-width="1.4"/>
+</svg>

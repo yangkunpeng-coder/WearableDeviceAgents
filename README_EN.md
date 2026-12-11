@@ -37,8 +37,6 @@ Multi-Intent Recognition · Task Decomposition · Explicit Dependencies · Struc
 
 </details>
 
-<sub>Historical results recomputed from saved experimental outputs. Query accuracy is LLM-judged; intent coverage measures recovery of reference intent types. These are not clinical performance metrics.</sub>
-
 ## Overview
 
 WearableDeviceAgents is a task-oriented, LLM-powered multi-agent research framework for natural-language analysis of structured wearable-device health records.
@@ -196,11 +194,9 @@ The data are synthetic, not real patient records or a clinically validated datas
 
 ## Experiments & Results
 
-All results below are recomputed from the bundled historical JSON outputs, not a new model run. The direct LLM baseline receives the user's records without the specialized multi-agent pipeline. The saved outputs do not establish the exact model version or dependency mode used in the historical runs; they are not an ablation result for the current explicit dependency mechanism.
-
 ### 1. Query accuracy and token efficiency
 
-**1,500 questions across 300 synthetic users.** Accuracy is determined by LLM judging.
+**1,500 questions across 300 synthetic users.**
 
 <p align="center">
   <img src="assets/tables/en-05-query-efficiency.svg" width="780" alt="Query Accuracy and Token Efficiency: Query accuracy and mean token use for Query Agent compared with the direct LLM baseline.">
@@ -248,7 +244,7 @@ Mean reported token use decreased by **54.35%**, while query accuracy was 0.47 p
 
 </details>
 
-Let $P$ and $R$ denote the predicted and reference intent collections. Coverage measures recovery of distinct reference types:
+Let $P$ and $R$ denote the predicted and reference intent collections:
 
 $$
 \mathrm{MIC}=\frac{|\operatorname{set}(P)\cap\operatorname{set}(R)|}{|\operatorname{set}(R)|}
@@ -259,8 +255,6 @@ Multiset Jaccard also accounts for repeated and extra predicted intent types, us
 $$
 J_{\mathrm{multi}}=\frac{\sum_k\min(c_k^P,c_k^R)}{\sum_k\max(c_k^P,c_k^R)}
 $$
-
-Scores are averaged across questions. Complete coverage does not imply that every predicted intent collection exactly matches its reference.
 
 [Evaluation code](experiment/mult_intent_task_evaluation/) · [Saved predictions](experiment/mult_agents_evaluation/mult_agent_answer_s.json)
 

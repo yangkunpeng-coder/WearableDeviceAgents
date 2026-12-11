@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="230" viewBox="0 0 780 230" role="img" aria-labelledby="table-title table-desc">
+<title id="table-title">数据维度</title><desc id="table-desc">用户画像、日常活动、运动、睡眠和健康监测数据内容。 数据维度. 内容. 用户画像. 人口属性、生活习惯与病史. 日常活动. 步数、热量、久坐次数. 运动记录. 运动类型、持续时间、时间与能量消耗. 睡眠. 入睡时间、睡眠时长与睡眠评分. 健康监测. 血氧及房颤、早搏、睡眠呼吸暂停等合成事件指标</desc>
+<rect x="0" y="5" width="780" height="40" fill="#f1f3f5"/>
+<line x1="0" y1="5" x2="780" y2="5" stroke="#555b61" stroke-width="1.4"/>
+<text x="12" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">数据维度</text>
+<text x="182" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">内容</text>
+<line x1="0" y1="45" x2="780" y2="45" stroke="#555b61" stroke-width="1.1"/>
+<text x="12" y="67" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">用户画像</text>
+<text x="182" y="67" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">人口属性、生活习惯与病史</text>
+<line x1="0" y1="81" x2="780" y2="81" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="103" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">日常活动</text>
+<text x="182" y="103" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">步数、热量、久坐次数</text>
+<line x1="0" y1="117" x2="780" y2="117" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="139" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">运动记录</text>
+<text x="182" y="139" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">运动类型、持续时间、时间与能量消耗</text>
+<line x1="0" y1="153" x2="780" y2="153" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="175" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">睡眠</text>
+<text x="182" y="175" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">入睡时间、睡眠时长与睡眠评分</text>
+<line x1="0" y1="189" x2="780" y2="189" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="211" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">健康监测</text>
+<text x="182" y="211" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">血氧及房颤、早搏、睡眠呼吸暂停等合成事件指标</text>
+<line x1="0" y1="225" x2="780" y2="225" stroke="#555b61" stroke-width="1.4"/>
+</svg>

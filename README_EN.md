@@ -17,6 +17,13 @@ Multi-Intent Recognition · Task Decomposition · Explicit Dependencies · Struc
 
 </div>
 
+<p align="center">
+  <img src="assets/tables/en-01-project-overview.svg" width="780" alt="Project at a Glance: Key project metrics: query accuracy, token reduction, intent coverage and intent multiset Jaccard.">
+</p>
+
+<details>
+<summary>Show source table (copyable)</summary>
+
 <table align="center">
   <tbody>
     <tr>
@@ -28,7 +35,7 @@ Multi-Intent Recognition · Task Decomposition · Explicit Dependencies · Struc
   </tbody>
 </table>
 
-<sub>Historical results recomputed from saved experimental outputs. Query accuracy is LLM-judged; intent coverage measures recovery of reference intent types. These are not clinical performance metrics.</sub>
+</details>
 
 ## Overview
 
@@ -51,6 +58,13 @@ The research focuses on four complementary capabilities:
 
 <sub>Original framework illustration. The explicit dependency execution mechanism in the current implementation is described in Methodology.</sub>
 
+<p align="center">
+  <img src="assets/tables/en-02-agent-roles.svg" width="780" alt="Agent Responsibilities: Responsibilities and source entry points for the Manager, Query, Analyse and Advice agents.">
+</p>
+
+<details>
+<summary>Show source table (copyable)</summary>
+
 <table>
   <thead>
     <tr><th align="left">Agent</th><th align="left">Responsibility</th><th align="left">Implementation</th></tr>
@@ -62,6 +76,8 @@ The research focuses on four complementary capabilities:
     <tr><td align="left" valign="middle"><strong>Advice Agent</strong></td><td align="left" valign="middle">Generate structured health-support suggestions using user context and dependent task results.</td><td align="left" valign="middle"><a href="agent_s/advice_agent.py">advice_agent.py</a></td></tr>
   </tbody>
 </table>
+
+</details>
 
 ## Methodology
 
@@ -127,6 +143,13 @@ This mechanism avoids supplying irrelevant dates to the LLM when a temporal subs
 
 The repository includes LLM-generated smartwatch user profiles and structured wearable records for research experiments.
 
+<p align="center">
+  <img src="assets/tables/en-03-dataset-scale.svg" width="780" alt="Synthetic Dataset Scale: Counts of synthetic profiles, user record files, dated entries and the covered date range.">
+</p>
+
+<details>
+<summary>Show source table (copyable)</summary>
+
 <table>
   <thead>
     <tr><th align="left">Dataset component</th><th align="center">Scale</th></tr>
@@ -139,7 +162,16 @@ The repository includes LLM-generated smartwatch user profiles and structured we
   </tbody>
 </table>
 
+</details>
+
 Record counts vary by user. The dataset directory name does not indicate the number of released record files.
+
+<p align="center">
+  <img src="assets/tables/en-04-data-categories.svg" width="780" alt="Data Categories: Information represented by user profiles, daily activity, exercise, sleep and health monitoring.">
+</p>
+
+<details>
+<summary>Show source table (copyable)</summary>
 
 <table>
   <thead>
@@ -154,17 +186,24 @@ Record counts vary by user. The dataset directory name does not indicate the num
   </tbody>
 </table>
 
+</details>
+
 The data are synthetic, not real patient records or a clinically validated dataset. Dataset fields and the fields consumed by individual agents need not be identical.
 
 [Example record](data/roles_data_en_10000/role_data_1.json) · [Profile generation](agent_s/generate_role_agent.py) · [Wearable record generation](agent_s/generate_data_agent.py)
 
 ## Experiments & Results
 
-All results below are recomputed from the bundled historical JSON outputs, not a new model run. The direct LLM baseline receives the user's records without the specialized multi-agent pipeline. The saved outputs do not establish the exact model version or dependency mode used in the historical runs; they are not an ablation result for the current explicit dependency mechanism.
-
 ### 1. Query accuracy and token efficiency
 
-**1,500 questions across 300 synthetic users.** Accuracy is determined by LLM judging.
+**1,500 questions across 300 synthetic users.**
+
+<p align="center">
+  <img src="assets/tables/en-05-query-efficiency.svg" width="780" alt="Query Accuracy and Token Efficiency: Query accuracy and mean token use for Query Agent compared with the direct LLM baseline.">
+</p>
+
+<details>
+<summary>Show source table (copyable)</summary>
 
 <table>
   <thead>
@@ -176,6 +215,8 @@ All results below are recomputed from the bundled historical JSON outputs, not a
   </tbody>
 </table>
 
+</details>
+
 Mean reported token use decreased by **54.35%**, while query accuracy was 0.47 percentage points higher in this evaluation.
 
 [Evaluation code](experiment/query_agent_evaluation/) · [Saved judgments](experiment/query_agent_evaluation/query_answer_judge.json)
@@ -183,6 +224,13 @@ Mean reported token use decreased by **54.35%**, while query accuracy was 0.47 p
 ### 2. Multi-intent recognition
 
 **180 questions across 30 synthetic users.**
+
+<p align="center">
+  <img src="assets/tables/en-06-intent-metrics.svg" width="780" alt="Multi-Intent Recognition Metrics: Intent coverage (MIC) and intent multiset Jaccard metrics.">
+</p>
+
+<details>
+<summary>Show source table (copyable)</summary>
 
 <table>
   <thead>
@@ -194,7 +242,9 @@ Mean reported token use decreased by **54.35%**, while query accuracy was 0.47 p
   </tbody>
 </table>
 
-Let $P$ and $R$ denote the predicted and reference intent collections. Coverage measures recovery of distinct reference types:
+</details>
+
+Let $P$ and $R$ denote the predicted and reference intent collections:
 
 $$
 \mathrm{MIC}=\frac{|\operatorname{set}(P)\cap\operatorname{set}(R)|}{|\operatorname{set}(R)|}
@@ -206,13 +256,18 @@ $$
 J_{\mathrm{multi}}=\frac{\sum_k\min(c_k^P,c_k^R)}{\sum_k\max(c_k^P,c_k^R)}
 $$
 
-Scores are averaged across questions. Complete coverage does not imply that every predicted intent collection exactly matches its reference.
-
 [Evaluation code](experiment/mult_intent_task_evaluation/) · [Saved predictions](experiment/mult_agents_evaluation/mult_agent_answer_s.json)
 
 ### 3. Multi-agent answer quality
 
 **180 questions across 30 synthetic users.** Mean LLM-assigned scores on a 1–5 scale:
+
+<p align="center">
+  <img src="assets/tables/en-07-answer-quality.svg" width="780" alt="Multi-Agent Answer Quality: Comparative scores for trustworthiness, transparency and actionability.">
+</p>
+
+<details>
+<summary>Show source table (copyable)</summary>
 
 <table>
   <thead>
@@ -225,6 +280,8 @@ Scores are averaged across questions. Complete coverage does not imply that ever
   </tbody>
 </table>
 
+</details>
+
 The largest observed score difference favors transparency. The multi-agent evaluation input includes extracted evidence and task traces alongside the final answer, so the scores reflect that evaluation protocol rather than an answer-only comparison.
 
 [Scoring code](experiment/mult_agents_evaluation/score_mult_agents.py) · [Saved scores](experiment/mult_agents_evaluation/mult_agent_scores.json)
@@ -232,6 +289,13 @@ The largest observed score difference favors transparency. The multi-agent evalu
 ### 4. Multi-dimensional trend analysis
 
 **100 questions across 10 synthetic users.** Mean LLM-assigned scores on the same 1–5 scale:
+
+<p align="center">
+  <img src="assets/tables/en-08-trend-analysis.svg" width="780" alt="Multi-Dimensional Trend Analysis: Comparative trustworthiness, transparency and actionability scores for trend analysis.">
+</p>
+
+<details>
+<summary>Show source table (copyable)</summary>
 
 <table>
   <thead>
@@ -243,6 +307,8 @@ The largest observed score difference favors transparency. The multi-agent evalu
     <tr><td align="left" valign="middle">Actionability</td><td align="center" valign="middle"><strong>1.65</strong></td><td align="center" valign="middle">1.62</td></tr>
   </tbody>
 </table>
+
+</details>
 
 The multi-agent scoring input likewise includes evidence and task traces. These are research evaluation scores, not measures of medical diagnostic accuracy or clinical effectiveness.
 
@@ -276,6 +342,13 @@ Linux / macOS shell (after preparing compatible dependencies):
 export DEEPSEEK_API_KEY="YOUR_API_KEY"
 ```
 
+<p align="center">
+  <img src="assets/tables/en-09-environment-variables.svg" width="780" alt="Model Environment Variables: Environment variables used by DeepSeek and AgentScope model configurations.">
+</p>
+
+<details>
+<summary>Show source table (copyable)</summary>
+
 <table>
   <thead>
     <tr><th align="left">Environment variable</th><th align="left">Purpose</th></tr>
@@ -285,6 +358,8 @@ export DEEPSEEK_API_KEY="YOUR_API_KEY"
     <tr><td align="left" valign="middle"><code>DASHSCOPE_API_KEY</code></td><td align="left" valign="middle">Optional, for Qwen through the AgentScope configuration</td></tr>
   </tbody>
 </table>
+
+</details>
 
 The current [DeepSeek brain](brain_s/deepseek_v4_pro.py) uses `deepseek-v4-pro` at `https://api.deepseek.com`. The separate [AgentScope configuration](agent_s/agent_config.py), also used by query judging, selects `deepseek-chat` or `qwen3-max`. These are current source settings, not verified model identifiers for the historical outputs. Keys are read from process environment variables.
 
@@ -338,6 +413,13 @@ Fresh inference and scoring require API credentials and may incur costs. The exp
 
 ## Repository Structure
 
+<p align="center">
+  <img src="assets/tables/en-10-repository-structure.svg" width="780" alt="Repository Structure: Index of the main directories, experiment modules, assets and dependency files.">
+</p>
+
+<details>
+<summary>Show source table (copyable)</summary>
+
 <table>
   <thead>
     <tr><th align="left">Path</th><th align="left">Responsibility</th></tr>
@@ -355,6 +437,11 @@ Fresh inference and scoring require API credentials and may incur costs. The exp
     <tr><td align="left" valign="middle"><a href="requirements.txt">requirements.txt</a></td><td align="left" valign="middle">Environment dependencies</td></tr>
   </tbody>
 </table>
+
+</details>
+
+
+For reusable formatting conventions, see the [README visual style guide](docs/README_VISUAL_STYLE.md).
 
 ## License
 

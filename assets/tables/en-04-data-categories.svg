@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="246" viewBox="0 0 780 246" role="img" aria-labelledby="table-title table-desc">
+<title id="table-title">Data Categories</title><desc id="table-desc">Information represented by user profiles, daily activity, exercise, sleep and health monitoring. Data category. Included information. User profile. Demographics, lifestyle, medical history. Daily activity. Steps, calories, sedentary counts. Exercise. Activity type, duration, time and energy expenditure. Sleep. Sleep onset, duration and sleep score. Health monitoring. Blood oxygen and synthetic event indicators for atrial fibrillation, premature heartbeats and sleep apnea</desc>
+<rect x="0" y="5" width="780" height="40" fill="#f1f3f5"/>
+<line x1="0" y1="5" x2="780" y2="5" stroke="#555b61" stroke-width="1.4"/>
+<text x="12" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">Data category</text>
+<text x="182" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">Included information</text>
+<line x1="0" y1="45" x2="780" y2="45" stroke="#555b61" stroke-width="1.1"/>
+<text x="12" y="67" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">User profile</text>
+<text x="182" y="67" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Demographics, lifestyle, medical history</text>
+<line x1="0" y1="81" x2="780" y2="81" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="103" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Daily activity</text>
+<text x="182" y="103" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Steps, calories, sedentary counts</text>
+<line x1="0" y1="117" x2="780" y2="117" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="139" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Exercise</text>
+<text x="182" y="139" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Activity type, duration, time and energy expenditure</text>
+<line x1="0" y1="153" x2="780" y2="153" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="175" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Sleep</text>
+<text x="182" y="175" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Sleep onset, duration and sleep score</text>
+<line x1="0" y1="189" x2="780" y2="189" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="219" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Health monitoring</text>
+<text x="182" y="210" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">Blood oxygen and synthetic event indicators for atrial fibrillation, premature</text>
+<text x="182" y="228" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">heartbeats and sleep apnea</text>
+<line x1="0" y1="241" x2="780" y2="241" stroke="#555b61" stroke-width="1.4"/>
+</svg>

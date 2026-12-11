@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="122" viewBox="0 0 780 122" role="img" aria-labelledby="table-title table-desc">
+<title id="table-title">多意图识别指标</title><desc id="table-desc">意图覆盖率 MIC 与意图多重集合 Jaccard 指标。 指标. 结果. 意图覆盖率（MIC）. 100.00%. 意图多重集合 Jaccard. 94.37%</desc>
+<rect x="0" y="5" width="780" height="40" fill="#f1f3f5"/>
+<line x1="0" y1="5" x2="780" y2="5" stroke="#555b61" stroke-width="1.4"/>
+<text x="12" y="29" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">指标</text>
+<text x="650" y="29" text-anchor="middle" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="13.2" font-weight="650" fill="#30343a">结果</text>
+<line x1="0" y1="45" x2="780" y2="45" stroke="#555b61" stroke-width="1.1"/>
+<text x="12" y="67" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">意图覆盖率（MIC）</text>
+<text x="650" y="67" text-anchor="middle" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">100.00%</text>
+<line x1="0" y1="81" x2="780" y2="81" stroke="#d7dadd" stroke-width="0.7"/>
+<text x="12" y="103" text-anchor="start" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">意图多重集合 Jaccard</text>
+<text x="650" y="103" text-anchor="middle" font-family="Arial, Helvetica, 'Noto Sans CJK SC', sans-serif" font-size="14" fill="#24292f">94.37%</text>
+<line x1="0" y1="117" x2="780" y2="117" stroke="#555b61" stroke-width="1.4"/>
+</svg>
